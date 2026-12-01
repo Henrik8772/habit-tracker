@@ -187,7 +187,7 @@ class MoodLog:
         self._score = score
 
     def get_status(self):
-        mood_comp = f"[{self._date}] Mood: {self._score}/5"
+        mood_comp = f"{self._date} Mood: {self._score}/5"
         if self._note:
             mood_comp += f" - {self._note}"
         return mood_comp

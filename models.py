@@ -73,7 +73,7 @@ class DailyHabit(Habit):
 
         streak = self.get_streak()
 
-        return f"[Daily] {self._name} - {status} (Streak: {streak})"
+        return f"Daily: {self._name} - {status} (Streak: {streak})"
 
     @classmethod
     def from_dict(cls, data):
@@ -109,7 +109,7 @@ class WeeklyHabit(Habit):
             if date.fromisoformat(dates).isocalendar()[:2] == current_week:
                 count += 1
 
-        return f"[Weekly] {self._name} - {count}/{self._target_per_week} this week"
+        return f"Weekly: {self._name} - {count}/{self._target_per_week} this week"
 
     def to_dict(self):
         data = super().to_dict()
@@ -150,7 +150,7 @@ class LimitHabit(Habit):
     def get_status(self):
         today = date.today().isoformat()
         count = self._completed_dates.count(today)
-        return f"[Limit] {self._name} - {count}/{self._daily_limit} today"
+        return f"Limit: {self._name} - {count}/{self._daily_limit} today"
 
     def to_dict(self):
         data = super().to_dict()

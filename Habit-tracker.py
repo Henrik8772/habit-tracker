@@ -27,7 +27,7 @@ def add_habits(habit_manager):
             new_habit = WeeklyHabit(name, goal)
 
         elif habit_type == "3":
-            limit = int(input("Daily limit: "))
+            limit = int(input("Total limit: "))
             new_habit = LimitHabit(name, limit)
 
         habit_manager.add_habit(new_habit)

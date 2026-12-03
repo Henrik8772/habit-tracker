@@ -125,7 +125,7 @@ class WeeklyHabit(Habit):
         )
 
 
-class LimitHabit(Habit):
+class ExtraHabit(Habit):
     def __init__(self, name, total_limit: int = 2, completed_dates=None):
         super().__init__(name, completed_dates)
         self.set_limit(total_limit)

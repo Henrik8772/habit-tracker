@@ -1,4 +1,4 @@
-from models import HabitManager, DailyHabit, WeeklyHabit, LimitHabit, MoodLog
+from models import HabitManager, DailyHabit, WeeklyHabit, ExtraHabit, MoodLog
 from datetime import date
 
 
@@ -12,7 +12,7 @@ def show_habits(habit_manager):
 
 
 def add_habits(habit_manager):
-    print("Daily: 1, Weekly: 2, Limit: 3")
+    print("Daily: 1, Weekly: 2, Extra: 3")
     habit_type = input("Choose type: ").strip()
     if habit_type not in ["1", "2", "3"]:
         print("Invalid type!")
@@ -28,7 +28,7 @@ def add_habits(habit_manager):
 
         elif habit_type == "3":
             limit = int(input("Total limit: "))
-            new_habit = LimitHabit(name, limit)
+            new_habit = ExtraHabit(name, limit)
 
         habit_manager.add_habit(new_habit)
         print(f"Added {new_habit.get_name()} as a habit!")

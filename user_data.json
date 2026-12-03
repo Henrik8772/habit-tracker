@@ -3,7 +3,11 @@
     {
       "type": "LimitHabit",
       "name": "Running",
-      "completed_dates": [],
+      "completed_dates": [
+        "2026-12-03",
+        "2026-12-03",
+        "2026-12-03"
+      ],
       "daily_limit": 3
     }
   ],

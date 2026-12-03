@@ -126,23 +126,23 @@ class WeeklyHabit(Habit):
 
 
 class LimitHabit(Habit):
-    def __init__(self, name, daily_limit: int = 2, completed_dates=None):
+    def __init__(self, name, total_limit: int = 2, completed_dates=None):
         super().__init__(name, completed_dates)
-        self.set_daily_limit(daily_limit)
+        self.set_limit(total_limit)
 
-    def set_daily_limit(self, limit):
+    def set_limit(self, limit):
         if limit < 0:
             raise ValueError("Invalid! Limit must be 0 or higher")
-        self._daily_limit = limit
+        self._total_limit = limit
 
-    def get_daily_limit(self):
-        return self._daily_limit
+    def get_limit(self):
+        return self._total_limit
 
     def check_in(self, date_str=None):
         date_str = super().check_in(date_str)
         self._completed_dates.append(date_str)
 
-        if self._completed_dates.count(date_str) <= self._daily_limit:
+        if self._completed_dates.count(date_str) <= self._total_limit:
             return True
         else:
             return False
@@ -150,18 +150,18 @@ class LimitHabit(Habit):
     def get_status(self):
         today = date.today().isoformat()
         count = self._completed_dates.count(today)
-        return f"Limit: {self._name} - {count}/{self._daily_limit} today"
+        return f"Limit: {self._name} - {count}/{self._total_limit}"
 
     def to_dict(self):
         data = super().to_dict()
-        data["daily_limit"] = self._daily_limit
+        data["total_limit"] = self._total_limit
         return data
 
     @classmethod
     def from_dict(cls, data):
         return cls(
             name=data["name"],
-            daily_limit=data.get("daily_limit", 2),
+            daily_limit=data.get("total_limit", 2),
             completed_dates=data.get("completed_dates", [])
         )
 

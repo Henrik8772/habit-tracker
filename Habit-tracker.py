@@ -155,7 +155,7 @@ def main():
 
         elif choice == "7":
             print("Progress has been saved, GOODBYE!!")
-            exit
+            exit()
 
         else:
             print("invalid choice please try again.")

@@ -1,0 +1,17 @@
+{
+  "habits": [
+    {
+      "type": "LimitHabit",
+      "name": "Running",
+      "completed_dates": [],
+      "daily_limit": 3
+    }
+  ],
+  "moodlogs": [
+    {
+      "date": "2026-12-03",
+      "score": 5,
+      "note": ""
+    }
+  ]
+}

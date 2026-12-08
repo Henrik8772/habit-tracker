@@ -84,9 +84,18 @@ class DailyHabit(Habit):
 
 
 class WeeklyHabit(Habit):
-    def __init__(self, name, target_per_week: int = 3, completed_dates=None):
+    def __init__(self, name, target_per_week: int = 3, daily_limit: int = None, completed_dates=None):
         super().__init__(name, completed_dates)
         self.set_target_per_week(target_per_week)
+        self.set_daily_limit(daily_limit)
+
+    def get_daily_limit(self):
+        return self._daily_limit
+
+    def set_daily_limit(self, limit):
+        if limit is not None and limit < 1:
+            raise ValueError("Daily limit must be atleast 1")
+        self._daily_limit = limit
 
     def get_target_per_week(self):
         return self._target_per_week
@@ -98,22 +107,35 @@ class WeeklyHabit(Habit):
 
     def check_in(self, date_str=None):
         date_str = super().check_in(date_str)
+
+        if self._daily_limit is not None:
+            if self._completed_dates.count(date_str) >= self._daily_limit:
+                return False
+
         self._completed_dates.append(date_str)
         return True
 
     def get_status(self):
+        today = date.today().isoformat()
         current_week = date.today().isocalendar()[:2]
-        count = 0
 
-        for dates in self._completed_dates:
-            if date.fromisoformat(dates).isocalendar()[:2] == current_week:
-                count += 1
+        week_count = sum(
+            1 for d in self._completed_dates
+            if date.fromisoformat(d).isocalendar()[:2] == current_week
+        )
 
-        return f"Weekly: {self._name} - {count}/{self._target_per_week} this week"
+        status = f"Weekly: {self._name} - {week_count}/{self._target_per_week} this week"
+
+        if self._daily_limit is not None:
+            today_count = self._completed_dates.count(today)
+            status += f" (Today: {today_count}/{self._daily_limit})"
+
+        return status
 
     def to_dict(self):
         data = super().to_dict()
         data["target_per_week"] = self._target_per_week
+        data["daily_limit"] = self._daily_limit
         return data
 
     @classmethod
@@ -121,6 +143,7 @@ class WeeklyHabit(Habit):
         return cls(
             name=data["name"],
             target_per_week=data.get("target_per_week", 3),
+            daily_limit=data.get("daily_limit", None),
             completed_dates=data.get("completed_dates", [])
         )
 
@@ -161,7 +184,7 @@ class ExtraHabit(Habit):
     def from_dict(cls, data):
         return cls(
             name=data["name"],
-            daily_limit=data.get("total_limit", 2),
+            total_limit=data.get("total_limit", 2),
             completed_dates=data.get("completed_dates", [])
         )
 
@@ -242,8 +265,8 @@ class HabitManager:
             elif habit_type == "WeeklyHabit":
                 self._habits.append(WeeklyHabit.from_dict(item))
 
-            elif habit_type == "LimitHabit":
-                self._habits.append(LimitHabit.from_dict(item))
+            elif habit_type == "ExtraHabit":
+                self._habits.append(ExtraHabit.from_dict(item))
 
         self._moodlogs = [MoodLog.from_dict(m)
                           for m in data.get("moodlogs", [])]

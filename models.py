@@ -84,7 +84,7 @@ class DailyHabit(Habit):
 
 
 class WeeklyHabit(Habit):
-    def __init__(self, name, target_per_week: int = 3, daily_limit: int = None, completed_dates=None):
+    def __init__(self, name, target_per_week: int = 3, daily_limit=None, completed_dates=None):
         super().__init__(name, completed_dates)
         self.set_target_per_week(target_per_week)
         self.set_daily_limit(daily_limit)
@@ -190,7 +190,7 @@ class ExtraHabit(Habit):
 
 
 class MoodLog:
-    def __init__(self, score: int, note: str = "", date_str: str = None):
+    def __init__(self, score: int, note: str = "", date_str=None):
         self._date = date_str if date_str else date.today().isoformat()
         self.set_score(score)
         self._note = note.strip()
